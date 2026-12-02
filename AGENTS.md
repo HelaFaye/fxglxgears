@@ -26,3 +26,13 @@ This repository is an early/planned port of the Mesa glxgears demo to the Casio 
 - Check the current tree and status before assuming the port exists. Keep the initial scope to the documented fixed-function GL subset and the fx-CG50 constraints; do not attempt to port Mesa wholesale.
 - Preserve the upstream glxgears copyright and license notice. Keep imported code changes minimal and traceable.
 - Add host tests for the compatibility layer and deterministic scene geometry, then build for fx-CG50. Validate frame rate and input behavior on the actual calculator or a validated emulator; do not invent performance numbers before implementation.
+
+## Regular upstream and dependency review
+
+This planned port explicitly adapts Mesa's glxgears source and depends on the sibling fxOGL renderer.
+- At the start of work touching an integration, check the authoritative upstream repository, supported development branch, recent commits, tags/releases, changelog, and relevant security advisories.
+- While the integration remains active, repeat this review at least monthly and before releases or major integration milestones. Record the review date, exact upstream refs/versions, relevant changes, and whether each was adopted, deferred, or rejected with a reason.
+- Check for upstream fixes to known local issues, API/ABI changes, compatibility breaks, and security fixes. Do not assume a locally pinned version is current merely because it builds.
+- Compare changes before adopting them. Prefer narrow, reproducible updates or backports over blind merges. Preserve local modifications, patch provenance, hashes, attribution, and license notices.
+- Run the upstream component's applicable tests and this repository's integration tests after updates. Keep version pins when a newer revision is not yet validated, and explain why.
+- Contribute generally useful fixes to the project that owns the defect when appropriate; link the upstream issue, PR, or commit in the local progress/handoff record.
